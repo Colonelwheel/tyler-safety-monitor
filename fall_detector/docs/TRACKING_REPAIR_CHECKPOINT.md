@@ -1,5 +1,45 @@
 # Tracking repair checkpoint
 
+## October 12: Milestone 5 inspected and proposed; approval pending
+
+Read the checkpoint first and every project-authored Markdown document; inspect
+fall_detector/docs/MILESTONE_5.md for the concrete proposal, conflicts and gates.
+Clean baseline main was 6e822f6, matching the previously fetched origin/main.
+Fresh verification passed all 670 synthetic tests in 25.20 seconds and pip check
+passed in the unchanged isolated .venv with redirected fresh scratch/offscreen Qt.
+Examples cover failed/unknown attempt caps, reply retaining choking, persistent
+warning silence after departure/volume changes, and sharing/masks/crop preservation.
+This is synthetic evidence, not new camera/audio/VoiceAttack or watchdog validation.
+
+Independent read-only review recommends staged supervision: 5A uses fake child,
+notification/startup/storage adapters and new isolated toolchain/test scratch only
+after source/toolchain approval. 5B separately scopes normal durable runtime,
+notification COM registration and sign-in configuration. The inspected dotnet
+installation lists no SDK; only runtimes were found. No SDK/package install or
+Milestone 5 source work occurred.
+The proposal is not milestone completion. Real SMS/caregiver work remains normally
+Milestone 6, and foreground development startup plus test/audio/sharing launch-off
+remain. Native notification registration is a Windows mutation, even unpackaged.
+
+Unresolved decisions: automatic termination can lose unsaved features/edits; test
+recovery must not auto-enable execution/audio/sharing or call choking resolved;
+outage clocks/deadlines and repeat-stop/silence state require an explicit recovery
+contract; helper failure must not accidentally kill a healthy monitor through job
+kill-on-close. Current Snapshot alone is insufficient for durable recovery.
+
+Only the requested public proposal/handoff/checkpoint documentation is changed.
+No ordinary monitor restart/kill, new normal runtime, credentials, Windows startup,
+recording, audio switching, personal collection or tracking repair is authorized.
+No Computer Use session was opened. The matching-light head/trail investigation
+remains queued with Tyler; no lighting/movement request was made. Preserve all
+existing profiles/features/settings/models, AppData namespaces, OneDrive backup,
+global Python/public site, hotkeys, candidate isolation and optional sharing.
+
+Next: review MILESTONE_5.md and ask Tyler to approve bounded 5A source/tests plus
+new isolated .NET SDK/restore/build scratch. Obtain separate approval and recovery
+decisions before 5B normal runtime/notification/startup work or real monitor tests.
+The continuation prompt in NEXT_CHAT_HANDOFF.md retains these approval boundaries.
+
 ## October 12: Milestone 4 layout follow-up complete; newer sharing preserved
 
 This supersedes the October 8 pause record below. Tyler resumed the approved
