@@ -195,6 +195,7 @@ class Dashboard(QMainWindow):
 
         central = QWidget()
         layout = QHBoxLayout(central)
+        self.workspace_layout = layout
         main = QVBoxLayout()
         banner = QLabel("OBSERVATION ONLY • Caregiver messaging and emergency actions disabled")
         banner.setWordWrap(True)
@@ -333,8 +334,8 @@ class Dashboard(QMainWindow):
         self.calibration_wheel_guard = PanelWheelGuard(tools_scroll)
         self.tabs = QTabWidget()
         self.tabs.setMinimumWidth(440)
-        self.tabs.addTab(scroll, "Camera / Masks")
-        self.tabs.addTab(tools_scroll, "Calibration / Replay")
+        self.tabs.addTab(scroll, "Camera")
+        self.tabs.addTab(tools_scroll, "Calibration")
         from .simulation_ui import SimulationPanel
         self.simulation = SimulationPanel()
         self.tabs.addTab(self.simulation, "Simulation")
@@ -352,6 +353,12 @@ class Dashboard(QMainWindow):
         self.hotkeys.activated.connect(self.warning_test.command)
         self.hotkey_panel = HotkeyPanel(self.hotkeys)
         self.tabs.addTab(self.hotkey_panel, "Hotkeys")
+        for index, caption in enumerate(("Camera / Masks", "Calibration / Replay",
+                                         "Simulation", "Test Alerts", "Hotkeys")):
+            self.tabs.setTabToolTip(index, caption)
+        self.tabs.tabBar().setExpanding(True)
+        self.tabs.setAccessibleName("Camera, calibration, simulation, test alerts and hotkeys")
+        self.tabs.currentChanged.connect(self.update_workspace_layout)
         # Keep the live continuity counter visible on every tab without
         # shrinking or covering the camera picture with its wrapped text.
         side = QVBoxLayout()
@@ -366,6 +373,7 @@ class Dashboard(QMainWindow):
             QPushButton:hover {background:#385475;}
             QPushButton:focus {border:3px solid #78d8ff;}
             QComboBox,QSpinBox {background:#263950;padding:8px;}
+            QTabBar::tab {padding:6px;min-height:38px;}
             QScrollBar:vertical {width:26px;}
             QScrollBar::handle:vertical {background:#607d9e;min-height:65px;}
         """)
@@ -418,6 +426,12 @@ class Dashboard(QMainWindow):
     def tray_activated(self, reason) -> None:
         if reason == QSystemTrayIcon.ActivationReason.Trigger:
             self.open_dashboard()
+
+    def update_workspace_layout(self, index) -> None:
+        # Geometry only: keep the same widgets, clocks, capture and audio owners.
+        testing = index >= 2
+        self.workspace_layout.setStretch(0, 1 if testing else 3)
+        self.workspace_layout.setStretch(1, 3 if testing else 1)
 
     def eventFilter(self, watched, event) -> bool:
         if watched is self.preview and event.type() == QEvent.Type.Resize:

@@ -644,6 +644,13 @@ approval; the optional `--start-minimized` switch retains that workflow now.
 
 ### Milestone 4 — Simulated messaging (completed); real integration deferred
 
+October 12 follow-up: the approved responsive dashboard layout is complete.
+All 670 combined synthetic tests pass, including preservation of the optional
+face-sharing feature added October 9. The monitor retains its sole camera ownership,
+explicit sharing enable/disable and exclusion masks. No new alert/audio policy,
+recording, runtime migration, startup/watchdog or live messaging was added.
+The October 8 evidence below describes the earlier messaging-core delivery.
+
 October 8: Tyler approved the simulated implementation. All 636 synthetic tests
 passed; see `fall_detector/docs/MILESTONE_4.md`. Synthetic transport/replies use
 no network, credentials or new normal messaging storage. Every scheduled attempt,

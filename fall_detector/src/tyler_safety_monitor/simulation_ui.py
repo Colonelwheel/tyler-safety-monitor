@@ -6,7 +6,7 @@ import time
 
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import (
-    QComboBox, QFileDialog, QLabel, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
+    QComboBox, QFileDialog, QGridLayout, QLabel, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
 )
 
 from .replay import load_feature_sequence
@@ -52,9 +52,12 @@ class SimulationPanel(QWidget):
         self.effects.setAccessibleName("Simulated effects only")
         self.cancel_button = _button("Cancel Simulated\nAlert", lambda: self.command("cancel"))
         self.cancel_button.setStyleSheet("background:#2e624b;font-weight:700")
-        layout.addWidget(self.cancel_button)
         self.play_button = _button("Play / Pause\nSimulation", self.toggle_play)
-        layout.addWidget(self.play_button)
+        self.primary_grid = QGridLayout()
+        self.primary_grid.addWidget(self.cancel_button, 0, 0)
+        self.primary_grid.addWidget(self.play_button, 1, 0)
+        self._button_columns = 1
+        layout.addLayout(self.primary_grid)
 
         panel = QWidget()
         controls = QVBoxLayout(panel)
@@ -111,6 +114,28 @@ class SimulationPanel(QWidget):
         self.timer.start()
         self.render(self.runner.engine.snapshot)
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.layout_primary_controls()
+
+    def layout_primary_controls(self):
+        if not hasattr(self, "primary_grid"):
+            return
+        margins = self.layout().contentsMargins()
+        available = self.width() - margins.left() - margins.right()
+        controls = (self.cancel_button, self.play_button)
+        needed = sum(control.minimumSizeHint().width() for control in controls)
+        needed += max(0, self.primary_grid.horizontalSpacing())
+        columns = 2 if available >= needed else 1
+        if columns != self._button_columns:
+            self._button_columns = columns
+            for control in controls:
+                self.primary_grid.removeWidget(control)
+            for column in range(2):
+                self.primary_grid.setColumnStretch(column, 1 if column < columns else 0)
+            for index, control in enumerate(controls):
+                self.primary_grid.addWidget(control, index // columns, index % columns)
+
     def select_scenario(self, index):
         if index < 0:
             return
@@ -154,6 +179,7 @@ class SimulationPanel(QWidget):
             self.render(self.runner.engine.snapshot)
 
     def render(self, snapshot):
+        self.layout_primary_controls()
         self.messaging_controls.render()
         remaining = getattr(snapshot, "remaining", None)
         countdown = "none" if remaining is None else f"{max(0.0, remaining):.1f} seconds"
@@ -162,17 +188,22 @@ class SimulationPanel(QWidget):
         self.status.setText(
             f"SIMULATION • {_value(snapshot.mode)} / {_value(snapshot.incident)}\n"
             f"Countdown: {countdown} • {uncertain}\n"
-            f"Fault: {getattr(snapshot, 'fault', False)} • "
-            f"Night: {getattr(snapshot, 'night', False)}\n"
-            f"Caregiver silence retained: {getattr(snapshot, 'caregiver', False)} • "
-            f"Current evidence: {getattr(snapshot, 'caregiver_current', False)}\n"
+            + ("FAULT • " if snapshot.fault else "")
+            + ("NIGHT • " if snapshot.night else "")
+            + ("Caregiver silence retained • " if snapshot.caregiver else "")
+            +
             f"Playback: {playback} • "
             f"{self.runner.position(self.clock()):.1f} seconds"
         )
         caregiver_gap = bool(getattr(snapshot, "caregiver", False)
                              and not getattr(snapshot, "caregiver_current", False))
-        self.reason.setText("Caregiver location is uncertain; departure is not confirmed."
-                            if caregiver_gap else str(snapshot.reason))
+        reason = ("Caregiver location is uncertain; departure is not confirmed."
+                  if caregiver_gap else str(snapshot.reason))
+        self.reason.setText(
+            reason + f"\nFault: {snapshot.fault} • Night: {snapshot.night}\n"
+            f"Caregiver silence retained: {snapshot.caregiver} • "
+            f"Current evidence: {snapshot.caregiver_current}"
+        )
         latest = "none" if not snapshot.effects else _value(snapshot.effects[-1].kind)
         self.effects.setText(
             f"Simulated message intents: {snapshot.message_count} • Last effect: {latest}\n"

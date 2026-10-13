@@ -64,19 +64,21 @@ class TestPanel(QWidget):
         self.status = QLabel()
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
-        buttons = QGridLayout()
-        self.enable_button = _button("Enable Test Session", self.toggle_session)
-        self.cancel_button = _button("Cancel Test Alert", lambda: self.command("cancel"))
+        self.primary_grid = buttons = QGridLayout()
+        self.enable_button = _button("Enable Test\nSession", self.toggle_session)
+        self.cancel_button = _button("Cancel Test\nAlert", lambda: self.command("cancel"))
         self.start_button = _button("Start — Test", lambda: self.command("start"))
         self.night_button = _button("Night — Test", lambda: self.command("night"))
-        self.fall_button = _button("Possible Fall — Test", lambda: self.command("fall"))
-        self.choking_button = _button("Choking — TEST ONLY", lambda: self.command("choking"))
+        self.fall_button = _button("Possible Fall\n— Test", lambda: self.command("fall"))
+        self.choking_button = _button("Choking\n— TEST ONLY", lambda: self.command("choking"))
         self.choking_button.setStyleSheet("background:#713540;font-weight:700")
-        self.pause_button = _button("Pause Test Clock", self.toggle_pause)
-        self.stop_audio_button = _button("Stop Test Audio", self.stop_audio)
-        for index, control in enumerate((self.enable_button, self.cancel_button, self.start_button,
-                                        self.night_button, self.fall_button, self.choking_button,
-                                        self.pause_button, self.stop_audio_button)):
+        self.pause_button = _button("Pause Test\nClock", self.toggle_pause)
+        self.stop_audio_button = _button("Stop Test\nAudio", self.stop_audio)
+        self.primary_controls = (self.enable_button, self.cancel_button, self.start_button,
+                                 self.night_button, self.fall_button, self.choking_button,
+                                 self.pause_button, self.stop_audio_button)
+        self._button_columns = 2
+        for index, control in enumerate(self.primary_controls):
             buttons.addWidget(control, index // 2, index % 2)
         layout.addLayout(buttons)
         details = QWidget()
@@ -123,6 +125,29 @@ class TestPanel(QWidget):
         self.timer.timeout.connect(self.refresh)
         self.timer.start()
         self.render()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.layout_primary_controls()
+
+    def layout_primary_controls(self):
+        if not hasattr(self, "primary_controls"):
+            return
+        margins = self.layout().contentsMargins()
+        available = self.width() - margins.left() - margins.right()
+        width = max(control.minimumSizeHint().width() for control in self.primary_controls)
+        spacing = max(0, self.primary_grid.horizontalSpacing())
+        columns = next((count for count in (4, 3, 2)
+                        if count * width + (count - 1) * spacing <= available), 2)
+        if columns == self._button_columns:
+            return
+        self._button_columns = columns
+        for control in self.primary_controls:
+            self.primary_grid.removeWidget(control)
+        for column in range(4):
+            self.primary_grid.setColumnStretch(column, 1 if column < columns else 0)
+        for index, control in enumerate(self.primary_controls):
+            self.primary_grid.addWidget(control, index // columns, index % columns)
 
     @property
     def snapshot(self):
@@ -321,8 +346,8 @@ class TestPanel(QWidget):
                               "rejected", "failed", "undelivered", "unknown",
                           } else " Some simulated message attempts failed or remain unknown.")
         self._set_silence(self.enabled and snapshot.caregiver)
-        self.enable_button.setText("End Test Session" if self.enabled else "Enable Test Session")
-        self.pause_button.setText("Pause Test Clock" if self.playing else "Resume Test Clock")
+        self.enable_button.setText("End Test\nSession" if self.enabled else "Enable Test\nSession")
+        self.pause_button.setText("Pause Test\nClock" if self.playing else "Resume Test\nClock")
         remaining = "none" if snapshot.remaining is None else f"{snapshot.remaining:.1f}s"
         silence_note = (" • CAREGIVER SILENT (synthetic)" if snapshot.caregiver else
                         " • CHOKING AUDIO SILENCED" if snapshot.choking_silent else "")
@@ -330,12 +355,14 @@ class TestPanel(QWidget):
             f"TEST {'RUNNING' if self.playing else 'PAUSED' if self.enabled else 'DISABLED'} • "
             f"{snapshot.mode.value} / {snapshot.incident.value}\n"
             f"Countdown: {remaining} • {'UNCERTAIN' if snapshot.uncertain else 'synthetic evidence'}{silence_note}"
+            f" • Audio: {'opt-in enabled' if self.audio_enabled else 'OFF'}"
         )
         self.reason.setText(
             f"{snapshot.reason}\nSimulated message intents: {snapshot.message_count}; no messages sent.\n"
             f"Caregiver silence retained: {snapshot.caregiver}; current synthetic evidence: {snapshot.caregiver_current}.\n"
             "Choking Windows unmute/maximum volume and restoration remain simulated."
         )
+        self.layout_primary_controls()
         active = snapshot.incident in {
             Incident.NORMAL_WARNING, Incident.SEVERE_WARNING, Incident.ALERT_ACTIVE,
         }

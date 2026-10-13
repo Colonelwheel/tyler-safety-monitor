@@ -75,6 +75,27 @@ enabling Test Alerts, or end the test before beginning an independently approved
 capture. This preserves existing samples and keeps essential controls reachable.
 See [Milestone 3](docs/MILESTONE_3.md).
 
+## Testing workspace and silent default
+
+October 12: the approved layout follow-up is complete; the combined 670 synthetic
+tests pass. The newer optional facial-sharing controls and exporter are preserved.
+See [facial sharing](docs/FACIAL_INPUT_SHARING.md) for its two-tap crop, explicit
+Enable/Disable, masks and reset rules. Native layout inspection used a fake-device
+preview; actual audio, facial reliability and combined gaming load remain pending.
+
+**Simulation**, **Test Alerts** and **Hotkeys** give more width to their controls;
+**Camera** and **Calibration** prioritize the picture. These shorter tab captions
+keep full tooltips. The live preview, candidate-only counter, capture stop and
+large volume controls stay available. Test controls reflow into fewer rows when
+space permits, keeping 60-pixel targets and persistent essential actions.
+Switching tabs preserves session clocks, incidents, messages and audio choices.
+
+**Audio: OFF** in Test Alerts means no warning speech/sound is expected. To opt in,
+first **Enable Test Session**, then **Enable Local Test Speech / Sounds** in the
+details area. Simulation stays entirely quiet. Existing caregiver/choking silence,
+pause and Stop Audio still override opted-in warning output. This UI layout check
+did not validate actual speech, speaker output or VoiceAttack delivery.
+
 ## Milestone 4 simulated messaging
 
 Both **Test Alerts** and quiet **Simulation** now show fake message previews and

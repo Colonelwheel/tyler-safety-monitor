@@ -76,6 +76,16 @@ requires a separately reviewed implementation and explicit approval.
   No real SMS, credentials, durable messaging files, dependency additions or new
   normal AppData messaging scope. Milestone 5 and tracking-repair source still
   require approval. Keep real texts and caregiver sessions normally at Milestone 6.
+- Tyler approved the October 8 focused dashboard layout repair after native UI
+  inspection: wider testing workspace, all tabs visible and large essential
+  controls retained. Layout changes must preserve clocks/session/audio/settings
+  and the live candidate-only counter. Audio stays separately opted in; that UI
+  inspection was intentionally silent and did not establish actual audio output.
+- Tyler resumed the approved layout follow-up on October 12 and required
+  preservation of additions since the checkpoint. Read FACIAL_INPUT_SHARING.md
+  and retain two-tap crop selection, explicit sharing Enable/Disable, launch-off
+  default, privacy masks, bounded feed, camera ownership and lifecycle cleanup.
+  The lighting investigation remains deferred and its repair is not approved.
 - Tyler requested foreground dashboard startup during development on October 8.
   Keep the default visible until he approves restoring tray-first behavior near
   the end of the project. `--start-minimized` is an explicit optional override.

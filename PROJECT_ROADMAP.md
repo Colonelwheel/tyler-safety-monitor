@@ -1,5 +1,19 @@
 # Tyler Safety Monitor — Project Roadmap
 
+## October 12 current status
+
+Milestone 4 simulated messaging plus the responsive dashboard follow-up are
+complete in their approved scope. The combined 670-test synthetic suite passes,
+including optional facial sharing added October 9. The layout preserves crop
+selection, masks, exporter ownership, enable/disable and camera/scene cleanup;
+see fall_detector/docs/MILESTONE_4.md and fall_detector/docs/FACIAL_INPUT_SHARING.md.
+Milestone 5 watchdog/startup is next for proposal and separate source/runtime
+approval. Lighting/tracking investigation is deferred until Tyler is ready.
+Real texts/caregiver sessions normally remain Milestone 6; no live arming,
+recording, Windows audio switching or tracking repair was added by this follow-up.
+Earlier dated milestone updates below are historical and superseded here.
+
+
 ## October 8 current milestone update
 
 Milestone 4 simulated messaging source/tests/documentation are approved and complete
