@@ -40,6 +40,15 @@ new isolated .NET SDK/restore/build scratch. Obtain separate approval and recove
 decisions before 5B normal runtime/notification/startup work or real monitor tests.
 The continuation prompt in NEXT_CHAT_HANDOFF.md retains these approval boundaries.
 
+Tyler also requested one-action Stop All / Dismiss and confirmed that caregiver
+silence plus existing Night/fault/missing-tracking/safe-rearm safeguards remain.
+It manually resolves choking as well as fall, stops current warning and Test Sound,
+stops future text attempts and restores audio when caregiver priority permits;
+already submitted messages cannot be recalled. Preserve selected volume/audio
+opt-in for future eligible alerts and the saved Cancel/Resolve hotkey. Retain
+RESOLVED suppression against immediate retrigger from the same unsafe evidence.
+See MILESTONE_5.md for the separate small test-mode proposal and source audit.
+No source change or actual Windows audio switching is approved by this addition.
 ## October 12: Milestone 4 layout follow-up complete; newer sharing preserved
 
 This supersedes the October 8 pause record below. Tyler resumed the approved

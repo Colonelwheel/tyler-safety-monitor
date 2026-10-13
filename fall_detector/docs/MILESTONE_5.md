@@ -6,6 +6,55 @@ it does not implement or complete Milestone 5. The matching-light head/trail
 investigation is independent and remains queued with Tyler; its repair needs
 separate approval.
 
+## October 12 addition - one-action Stop All / Dismiss
+
+Tyler requested a single action to escape false activation: stop current alert
+speech/sounds, future text attempts and warnings, restore saved audio, and return
+to Armed. He explicitly confirmed preserving caregiver silence and the existing
+safe-rearm, Night, fault and missing-tracking safeguards. This confirms behavior,
+not repository source changes, real SMS or Windows audio-switching implementation.
+Propose this small test-mode change separately from watchdog deployment.
+
+The action manually resolves the current incident, including choking, clears its
+warning and repeat schedule, and stops both warning output and the separate manual
+Test Sound. Preserve the selected volume and launch audio opt-in so dismissal is
+not permanent muting of later eligible alerts. When no test session is enabled,
+it may still stop an already playing manual Test Sound without enabling any test.
+Retain the saved Cancel/Resolve hotkey action and route dominant warning/dashboard,
+tray and existing manual cancellation paths consistently; do not invent a new
+predetermined key. Essential one-pointer controls remain available.
+
+Restore the existing saved audio state only as its owner/priority permits:
+caregiver presence continues to mute all intended PC/app output until reliable
+departure. Current Windows muting/restoration is simulated; no new system switching
+is authorized. Choking warning-silence is cleared by this explicit manual
+resolution; caregiver presence itself is not cleared or inferred to have departed.
+Reliable caregiver departure restores other saved audio independently of arming.
+
+Resume Armed only when eligible under existing mode/evidence/rearm rules; otherwise
+show the appropriate waiting/Night/Fault/Caregiver/Away state and explain why.
+Do not declare missing or unsafe tracking safe, reset the caregiver confirmation
+rules, invent a new timer, reset the whole Engine or clear its evidence/history.
+Existing RESOLVED suppression already prevents the same unsafe scenario from
+immediately retriggering; preserve it until fresh confirmed safe evidence permits
+a new automatic incident. New manual emergency requests remain available.
+
+Already submitted texts cannot be recalled. Preserve submission/delivery history
+and attempt counts; stop only future unsent dispatch/repeats. Late provider/audio
+callbacks cannot reopen the resolved warning, restart output or repeat the episode.
+Quiet replay, camera, optional sharing/crop, calibration/features/settings/models,
+hotkey revisions and independent candidate diagnostics are not reset or erased.
+A recovered resolved record cannot resurrect an incident after watchdog restart.
+
+Independent read-only review found that existing Cancel/Resolve already resolves
+the incident and stops its warning/repeats, but does not stop the separate Test
+Sound. Dashboard.stop_all_sounds currently disables test audio opt-in, so it cannot
+be reused unchanged for the combined dismissal behavior. Preserve audio_enabled
+while explicitly stopping active outputs. Validate duplicate dismissal, disabled/
+paused session, exact-deadline and late cancellation, manual tone plus warning,
+caregiver arrival/departure, persistent silence, safe-rearm conditions, Night/fault/
+missing facts, stale callbacks, unchanged data/sharing/hotkeys and future new alerts.
+These new dismissal behaviors have not been implemented or newly tested.
 ## Current verified baseline
 
 Authoritative checkout: C:\Codex Projects\Tyler Safety Monitor, main, 6e822f6.
