@@ -31,6 +31,7 @@ class TestPanel(QWidget):
     silence_changed = Signal(bool)
     enabled_changed = Signal(bool)
     audio_enabled_changed = Signal(bool)
+    dismissal_requested = Signal()
 
     def __init__(self, parent=None, clock=time.monotonic, volume=lambda: .5,
                  audio_factory=AlertAudio, enable_guard=lambda: True):
@@ -66,7 +67,7 @@ class TestPanel(QWidget):
         layout.addWidget(self.status)
         self.primary_grid = buttons = QGridLayout()
         self.enable_button = _button("Enable Test\nSession", self.toggle_session)
-        self.cancel_button = _button("Cancel Test\nAlert", lambda: self.command("cancel"))
+        self.cancel_button = _button("Stop All / Dismiss\n— TEST", lambda: self.command("cancel"))
         self.start_button = _button("Start — Test", lambda: self.command("start"))
         self.night_button = _button("Night — Test", lambda: self.command("night"))
         self.fall_button = _button("Possible Fall\n— Test", lambda: self.command("fall"))
@@ -207,7 +208,31 @@ class TestPanel(QWidget):
             self._silence = value
             self.silence_changed.emit(value)
 
+    def dismiss(self, action="cancel"):
+        """Resolve this test incident and stop current sounds, preserving opt-in."""
+        if action not in {"cancel", "resolve"}:
+            raise ValueError("unsupported dismissal action")
+        self._mode_announcement = None
+        self._contacted_911 = False
+        if self.audio is not None:
+            self.audio.stop()
+        # Dashboard Test Sound has a separate owner and may be playing even
+        # with the test session disabled. Never enable a session to stop it.
+        self.dismissal_requested.emit()
+        if not self.enabled:
+            self.status.setText("TEST DISABLED • Current sounds stopped; test remains disabled.")
+            return False
+        now = self.position
+        self.engine.command(action, now)
+        # Late cancellation retains elapsed Engine intents for its fixed-clock
+        # history, but no unsent initial/repeat may be dispatched after dismiss.
+        self.messaging.sync(self.snapshot, now=now, dispatch=False)
+        self.render()
+        return True
+
     def command(self, action):
+        if action in {"cancel", "resolve"}:
+            return self.dismiss(action)
         if not self.enabled:
             self.status.setText("TEST DISABLED • Enable Test Session before buttons or hotkeys.")
             return False

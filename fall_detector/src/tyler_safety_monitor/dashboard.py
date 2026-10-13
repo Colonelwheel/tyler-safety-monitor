@@ -348,6 +348,7 @@ class Dashboard(QMainWindow):
         )
         self.warning_test.silence_changed.connect(self.warning_test_silence)
         self.warning_test.audio_enabled_changed.connect(self.warning_audio_enabled)
+        self.warning_test.dismissal_requested.connect(self.sound.stop)
         self.tabs.addTab(self.warning_test, "Test Alerts")
         self.hotkeys = GlobalHotkeys(parent=self)
         self.hotkeys.activated.connect(self.warning_test.command)
@@ -394,7 +395,7 @@ class Dashboard(QMainWindow):
                                ("Retry Camera", self.start_camera),
                                ("Pause Camera", self.pause_camera),
                                ("Open Test Controls", self.open_test_controls),
-                               ("Cancel Test Alert", lambda: self.warning_test.command("cancel")),
+                               ("Stop All / Dismiss — TEST", lambda: self.warning_test.command("cancel")),
                                ("Exit", QApplication.instance().quit)):
             action = QAction(text, self)
             action.triggered.connect(callback)

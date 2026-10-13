@@ -22,7 +22,7 @@ Open **Test Alerts**, then **Enable Test Session**. This independent manual cloc
 continues beyond feature replay endings; it never reads the camera/diagnostic
 counter or changes personal risk boundaries. Manual **Possible Fall** starts an
 eight-second test warning; **Choking** creates an immediate simulated intent.
-The topmost warning has a dominant **Cancel Test Alert**, plus **Choking — TEST
+The topmost warning has a dominant **Stop All / Dismiss — TEST**, plus **Choking — TEST
 ONLY** and **Stop Test Audio**. Choking also shows **Contact 911 — SIMULATION ONLY**;
 this displays a local simulated action, never places a call or resolves choking.
 Contact 911 also has an initially unassigned configurable hotkey for VoiceAttack,
@@ -74,6 +74,27 @@ Feature capture and warning tests cannot overlap: stop/review capture before
 enabling Test Alerts, or end the test before beginning an independently approved
 capture. This preserves existing samples and keeps essential controls reachable.
 See [Milestone 3](docs/MILESTONE_3.md).
+
+## Stop All / Dismiss - test-mode false activation
+
+Use **Stop All / Dismiss - TEST** in Test Alerts, its dominant warning button or
+tray menu. The saved **Cancel/Resolve** hotkey and warning Escape/close use the
+same action; no new binding is needed. It manually resolves the current fall or
+choking incident, dismisses its warning, stops warning speech/tones plus any
+manual Test Sound, and stops future simulated message attempts/repeats. Already
+submitted messages retain their delivery history and cannot be recalled.
+
+Your selected volume and local-audio opt-in remain for later eligible alerts.
+Caregiver silence still wins; prior audio restoration remains simulated until
+real Windows switching is separately approved. Armed resumes only with eligible
+fresh safe evidence and existing rearm conditions; Night, fault, caregiver/away
+and missing tracking stay visible. The same unsafe facts cannot immediately
+retrigger the dismissed incident. Camera, sharing/crop, quiet replay, features,
+settings and hotkeys continue unchanged. No test is enabled merely to stop sound.
+
+All 703 synthetic tests pass, including 33 new dismissal regressions. Actual
+camera/audio/VoiceAttack behavior remains unvalidated. Preserve unsaved work
+before a normal user-controlled exit/relaunch to load the new controls.
 
 ## Testing workspace and silent default
 

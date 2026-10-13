@@ -1,7 +1,8 @@
 # Milestone 5 - watchdog and startup proposal
 
-Proposed October 12, 2026. SOURCE, NEW NORMAL RUNTIME AND WINDOWS REGISTRATION
-ARE NOT APPROVED. This document records inspection and a concrete approval scope;
+Proposed October 12, 2026. WATCHDOG SOURCE, NEW NORMAL RUNTIME AND WINDOWS
+REGISTRATION ARE NOT APPROVED. The separate test-mode dismissal follow-up below
+was approved and completed. This document records inspection and a concrete approval scope;
 it does not implement or complete Milestone 5. The matching-light head/trail
 investigation is independent and remains queued with Tyler; its repair needs
 separate approval.
@@ -11,9 +12,9 @@ separate approval.
 Tyler requested a single action to escape false activation: stop current alert
 speech/sounds, future text attempts and warnings, restore saved audio, and return
 to Armed. He explicitly confirmed preserving caregiver silence and the existing
-safe-rearm, Night, fault and missing-tracking safeguards. This confirms behavior,
-not repository source changes, real SMS or Windows audio-switching implementation.
-Propose this small test-mode change separately from watchdog deployment.
+safe-rearm, Night, fault and missing-tracking safeguards. He subsequently approved
+the small test-mode source/tests/documentation change, now completed. This does not
+authorize watchdog deployment, real SMS or Windows audio-switching implementation.
 
 The action manually resolves the current incident, including choking, clears its
 warning and repeat schedule, and stops both warning output and the separate manual
@@ -54,8 +55,14 @@ while explicitly stopping active outputs. Validate duplicate dismissal, disabled
 paused session, exact-deadline and late cancellation, manual tone plus warning,
 caregiver arrival/departure, persistent silence, safe-rearm conditions, Night/fault/
 missing facts, stale callbacks, unchanged data/sharing/hotkeys and future new alerts.
-These new dismissal behaviors have not been implemented or newly tested.
-## Current verified baseline
+Final source and independent review passed. All 703 synthetic tests passed in
+31.79 seconds, including 33 new dismissal cases; pip check passed. Verification used
+fresh redirected scratch/offscreen Qt and fake devices, not native camera/audio or
+VoiceAttack. Late unsubmitted intents are consumed without dispatch; fixed elapsed
+intent counts and already submitted records remain. No actual monitor restart,
+normal runtime, Windows registration or watchdog work occurred. See the latest
+checkpoint/handoff for launch, preservation and deferred validation.
+## Initial watchdog-proposal baseline (before dismissal follow-up)
 
 Authoritative checkout: C:\Codex Projects\Tyler Safety Monitor, main, 6e822f6.
 The local branch and previously fetched origin/main matched and the checkout was
@@ -76,7 +83,8 @@ Windows startup, watchdog recovery, caregiver recognition or messaging.
 
 No Computer Use session was opened. The ordinary monitor was not restarted or
 modified, and no personal runtime files, settings, models or imagery were read
-for this proposal. Only public project documentation is changed.
+for this proposal. At that read-only proposal stage, only public project
+documentation changed.
 
 ## Source findings that shape the design
 

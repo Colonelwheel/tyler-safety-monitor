@@ -141,8 +141,10 @@ class MessagingSession:
             self.error = "SIMULATION ONLY: " + text
         self._pending.clear()
 
-    def sync(self, snapshot: Snapshot, now=None):
-        """Consume new contiguous effects once; optional now sets submission time."""
+    def sync(self, snapshot: Snapshot, now=None, *, dispatch=True):
+        """Consume effects once; dismissal can discard unsent intents, not history."""
+        if type(dispatch) is not bool:
+            raise ValueError("dispatch must be a boolean")
         if not isinstance(snapshot, Snapshot):
             raise ValueError("sync requires an Engine Snapshot")
         if self._closed or self.error:
@@ -176,7 +178,7 @@ class MessagingSession:
                 self._fail("invalid message identity; messaging unavailable.")
                 return ()
         messages = [effect for effect in effects if effect.kind in MESSAGE_KINDS]
-        if len(self._records) + len(messages) > self.max_records:
+        if dispatch and len(self._records) + len(messages) > self.max_records:
             self._fail("message ledger capacity reached; no history was discarded.")
             return ()
         # Slot identities are independent of timestamps/kinds. Reject malformed
@@ -196,7 +198,7 @@ class MessagingSession:
         new_ids = []
         for effect in effects:
             self._cursor = effect.sequence
-            if effect.kind not in MESSAGE_KINDS:
+            if effect.kind not in MESSAGE_KINDS or not dispatch:
                 continue
             submitted = max(self._now, _time(effect.timestamp))
             self._now = submitted

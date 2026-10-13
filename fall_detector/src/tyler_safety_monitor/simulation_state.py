@@ -396,6 +396,14 @@ retroactively cancel its already emitted simulated intent.
             self._reason = "Start requested; fresh calibrated safe confirmation required."
         elif action in {"cancel", "resolve"}:
             self._resolve("Incident explicitly resolved in simulation.")
+            # Dismissal is not new safe evidence. Retain RESOLVED suppression
+            # until fresh confirmed safe posture, without inventing a timer or
+            # bypassing caregiver/Night/fault/away and existing rearm rules.
+            if self._mode == Mode.ARMED and (
+                    self._uncertain or self._safe_last is None
+                    or self._now - self._safe_last > self.config.max_gap):
+                self._mode = Mode.READY
+                self._reason = "Incident dismissed; awaiting fresh confirmed safe evidence before rearming."
         elif action == "reply":
             if self._choking:
                 self._stop_choking_repeats("Valid simulated caregiver reply; choking repeats stopped. Manual Cancel/Resolve still required.")

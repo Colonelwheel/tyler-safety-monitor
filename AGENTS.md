@@ -1,5 +1,19 @@
 # Tyler Safety Monitor project instructions
 
+## October 12 approved dismissal follow-up
+
+Tyler approved the small test-mode Stop All / Dismiss source/tests/documentation
+change. It strengthens the existing Cancel/Resolve action; saved hotkeys keep their
+action IDs. Manual dismissal resolves choking/fall, stops current warning and Test
+Sound output and future unsent simulated attempts/repeats, preserving audio opt-in,
+selected volume and submitted history. Caregiver silence, Night/fault/away/missing
+tracking and existing safe-rearm rules remain; Armed requires eligible evidence.
+Do not reset Engine/history or let unchanged unsafe facts revive a dismissed alert.
+All 703 synthetic tests passed; native camera/audio/VoiceAttack remains unvalidated.
+This approval does not authorize Milestone 5 watchdog, new toolchain/runtime/startup,
+real Windows audio switching, texts, personal collection or tracking repair.
+
+
 Read every project-authored Markdown document before implementation changes. Treat
 `FALL_DETECTOR_BLUEPRINT.md` as the approved requirements baseline.
 

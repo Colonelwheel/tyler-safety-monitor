@@ -1,5 +1,54 @@
 # Tracking repair checkpoint
 
+## October 12: approved test-mode Stop All / Dismiss complete
+
+Tyler separately approved this small source/test/documentation follow-up after
+requesting one action to escape false activation. He confirmed caregiver silence,
+Night/fault/missing-tracking and existing safe-rearm safeguards must remain.
+Milestone 5 watchdog/toolchain/new normal runtime/Windows startup remains unapproved.
+Read fall_detector/docs/MILESTONE_5.md for its separate proposal and decisions.
+
+Test Alerts and the dominant warning now show Stop All / Dismiss - TEST; the tray
+and saved Cancel/Resolve action use the same route, including warning Escape/close.
+It manually resolves choking/fall, removes the popup, stops warning speech/tones
+and the separate Test Sound, and cancels future simulated dispatch/repeats. Audio
+opt-in, selected volume, submitted delivery history, effect identities and budgets
+remain. Late unsubmitted initial/repeat intents are consumed without dispatch,
+while original fixed-clock history/counts remain. No submitted text can be recalled.
+
+Caregiver silence is preserved until reliable departure. Audio restoration remains
+simulated; no real Windows switching was added. Dismissal retains RESOLVED against
+the same unsafe facts, and cannot manufacture safe evidence or force Armed through
+Night, fault, caregiver, away or stale/missing evidence. Fresh confirmed safe facts
+and existing rearm conditions permit Armed; no new timer or whole-engine reset.
+Manual emergency controls remain available. Quiet replay, camera, sharing/crop,
+profiles/features/settings/models, saved hotkeys and candidate diagnostics remain.
+
+Final verification: all 703 synthetic tests passed in 31.79 seconds in the unchanged
+isolated .venv, fresh redirected AppData/temp/cache scratch and offscreen Qt; pip
+check passed. The 33 new cases cover all six cancellation routes, both audio owners,
+disabled/paused/idempotent dismiss, later audible alerts, caregiver/departure silence,
+30-second safe rearm, exact/late deadlines, failed/unknown caps, stale speech/status
+callbacks, unsubmitted overdue attempts and unchanged data/sharing/hotkeys. Focused
+existing checks passed with installed Windows Segoe UI loaded read-only. Independent
+review found no concrete issue; old/new label comparisons showed no layout regression
+with that font. Offscreen fallback-font overflow is not a native Windows failure.
+
+No native monitor restart, camera, actual output, VoiceAttack or physical acceptance
+was performed. The ordinary monitor/unsaved work and both AppData namespaces remain
+intact. Load the patch with a user-controlled normal exit/relaunch after preserving
+unsaved features/settings; foreground startup and test/audio/sharing launch-off stay.
+No recording, personal collection, credentials, real SMS, watchdog/startup, global
+Python/dependency changes or public website changes occurred. The matching-light
+head/trail investigation remains queued with Tyler and needs approval before repair.
+
+Next: propose/approve Milestone 5 5A separately, including any isolated .NET SDK/
+restore/build scratch, and obtain additional decisions before normal runtime,
+notification registration or sign-in scope. Every real SMS and caregiver session
+normally remains Milestone 6. Preserve the completed dismissal behavior in later
+recovery so a manually resolved incident cannot be revived.
+
+
 ## October 12: Milestone 5 inspected and proposed; approval pending
 
 Read the checkpoint first and every project-authored Markdown document; inspect
