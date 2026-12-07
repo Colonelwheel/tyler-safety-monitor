@@ -103,10 +103,10 @@ requires a separately reviewed implementation and explicit approval.
 - Tyler requested foreground dashboard startup during development on October 8.
   Keep the default visible until he approves restoring tray-first behavior near
   the end of the project. `--start-minimized` is an explicit optional override.
-- **Choose sensible, self-describing commit messages for this project. Do not ask
-  Tyler for commit wording.** Tyler approved this ongoing preference on October 4,
-  2026; it supersedes earlier instructions in the blueprint and handoff to agree
-  on a source-code commit message.
+- **For every commit, propose a sensible, self-describing commit message and wait
+  for Tyler's yes or the wording he gives instead.** Tyler set this rule for all
+  projects on December 5, 2026; it replaces the October 4, 2026 preference to
+  choose commit wording without asking.
 - Verify finished work, review staged files for private data, then commit and push.
 - **Whenever a milestone is complete, create or update `NEXT_CHAT_HANDOFF.md`
   for the next milestone before finishing.** Include the completed milestone's
